@@ -1,0 +1,102 @@
+html { background: #F3F4EC; }
+.page, .frame { width: 1920px; }
+
+/* iPadOS Safari "Text Autosizing" measures the unscaled design-width layout and inflates
+   text so it overflows its boxes. "100%" is ignored in iPad desktop mode, so use "none"
+   on every element, and give text boxes a max-height (autosizing skips those). */
+*, *::before, *::after { -webkit-text-size-adjust: none !important; text-size-adjust: none !important; }
+.page p, .page span, .page div, .page li, .page a, .page button { max-height: 999999px; }
+body { margin: 0; overflow-x: hidden; }
+/* The design is scaled with a transform from main.js (CSS zoom renders differently in
+   Safari); .stage reserves the scaled height so the document scrolls correctly. */
+.stage { position: relative; overflow: hidden; overflow: clip; } /* clip: Cmd+F / focus / scrollIntoView can't scroll it */
+.page { position: relative; transform-origin: 0 0; }
+.frame { display: block; position: relative; overflow: hidden; }
+.floating { position: fixed; top: 0; left: 0; z-index: 50; transform-origin: 0 0; }
+[data-nav] { cursor: pointer; }
+.shot { display: block; width: 100%; height: 100%; }
+
+/* ---------- Bottom floating menu ---------- */
+.dock, .sheet { font-family: 'Google Sans Flex', sans-serif; font-variation-settings: "GRAD" 0, "ROND" 0, "wdth" 100; -webkit-font-smoothing: antialiased; }
+.dock, .dock-glass {
+  position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60;
+  transform: translateX(-50%); transition: transform .35s cubic-bezier(.2,.7,.2,1), opacity .35s;
+  max-width: calc(100vw - 24px); border-radius: 999px;
+}
+/* Glass pane (Figma GLASS) sits behind; the labels sit on top in DIFFERENCE, like the MENÚ button,
+   so they flip colour with whatever is underneath. */
+.dock-glass {
+  z-index: 59; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,.5), rgba(255,255,255,.26));
+  -webkit-backdrop-filter: blur(24px) saturate(1.5); backdrop-filter: blur(24px) saturate(1.5);
+  box-shadow: 0 4px 4px rgba(0,0,0,.25), inset 1.5px 1.5px 1px rgba(255,255,255,.75), inset -1px -1px 1px rgba(0,0,0,.08);
+}
+.dock { mix-blend-mode: difference; color: #fff; }
+.dock.dock-away, .dock-glass.dock-away { transform: translate(-50%, calc(100% + 32px)); opacity: 0; }
+.dock-bar { display: flex; align-items: center; gap: 2px; padding: 5px; }
+.dock-list { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.dock-list::-webkit-scrollbar { display: none; }
+.dock a, .dock button { color: inherit; text-decoration: none; font: inherit; border: 0; background: none; cursor: pointer; }
+.dock-list a {
+  display: block; white-space: nowrap; padding: 9px 14px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 500; letter-spacing: .01em; color: rgba(243, 244, 236, .72);
+  transition: background .2s, color .2s;
+}
+.dock-list a:hover { color: #F3F4EC; background: rgba(243, 244, 236, .1); }
+.dock-list a[aria-current] { background: #F3F4EC; color: #001C5B; }
+.dock-step, .dock-current { display: none; }
+.dock svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.dock-num { font-variant-numeric: tabular-nums; opacity: .6; font-weight: 400; }
+
+/* Phones: previous / current / next */
+@media (max-width: 899px) {
+  .dock, .dock-glass { width: min(420px, calc(100vw - 24px)); }
+  .dock-list { display: none; }
+  .dock-bar { padding: 4px; }
+  .dock-step { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; flex: none; }
+  .dock-step:disabled { opacity: .25; cursor: default; }
+  .dock-step:not(:disabled):active { background: rgba(255, 255, 255, .14); }
+  .dock-current {
+    display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1; min-width: 0; height: 44px;
+    border-radius: 999px; background: none !important; font-size: 15px; font-weight: 500;
+  }
+  .dock-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dock-current svg { width: 16px; height: 16px; opacity: .6; flex: none; }
+}
+
+/* Chapter sheet (phones) */
+.sheet { position: fixed; inset: 0; z-index: 70; }
+.sheet-backdrop { position: absolute; inset: 0; background: rgba(0, 28, 91, .35); opacity: 0; transition: opacity .25s; }
+.sheet-panel {
+  position: absolute; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom));
+  max-height: calc(100dvh - 80px); overflow: auto; background: #F3F4EC; color: #001C5B; border-radius: 22px;
+  padding: 8px 8px 12px; transform: translateY(24px); opacity: 0; transition: transform .25s cubic-bezier(.2,.7,.2,1), opacity .25s;
+  box-shadow: 0 -10px 40px rgba(0, 28, 91, .25);
+}
+.sheet.open .sheet-backdrop { opacity: 1; }
+.sheet.open .sheet-panel { transform: none; opacity: 1; }
+.sheet-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px 12px; font-size: 13px; color: rgba(0, 28, 91, .55); }
+.sheet-head button { font: inherit; color: #001C5B; background: rgba(0, 28, 91, .06); border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+.sheet-list { list-style: none; margin: 0; padding: 0; }
+.sheet-list a {
+  display: flex; gap: 14px; align-items: baseline; padding: 13px 12px; border-top: 1px solid rgba(0, 28, 91, .12);
+  color: #001C5B; text-decoration: none; font-size: 22px; font-weight: 300; letter-spacing: -.01em;
+}
+.sheet-list a .dock-num { font-size: 13px; }
+.sheet-list a[aria-current] { font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .dock, .dock-glass, .sheet-panel, .sheet-backdrop { transition: none; } }
+
+
+/* Clickable areas laid over the section renders (index rows, download buttons). */
+.hot { position: absolute; display: block; cursor: pointer; }
+.btn {
+  position: absolute; display: flex; align-items: center; box-sizing: border-box; padding-left: 25px; border-radius: 37px;
+  font-family: 'Google Sans Flex', sans-serif; font-variation-settings: "GRAD" 0, "ROND" 0, "wdth" 100; font-weight: 500;
+  font-size: 16px; letter-spacing: .26em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px;
+  color: #001C5B; -webkit-font-smoothing: antialiased;
+  background: linear-gradient(135deg, rgba(255,255,255,0.32), rgba(255,255,255,0.08));
+  -webkit-backdrop-filter: blur(4px) saturate(1.4); backdrop-filter: blur(4px) saturate(1.4);
+  box-shadow: 0 4px 4px rgba(0,0,0,0.25), inset 1.5px 1.5px 1px rgba(255,255,255,0.75), inset -1px -1px 1px rgba(0,0,0,0.08);
+  transition: transform .2s;
+}
+.btn:hover { transform: translateY(-2px); }
