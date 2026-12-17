@@ -32,7 +32,9 @@ async function section(s, i) {
     : `<a class="hot" href="${esc(h.href)}" target="_blank" rel="noopener" aria-label="${esc(h.label)}" style="${box(h)}"></a>`).join('');
   const btns = (config.buttons[s.node] || []).map(b =>
     `<a class="btn" href="${esc(b.href)}" target="_blank" rel="noopener" style="${box(b)}">${esc(b.label)}</a>`).join('');
-  return `<section id="${s.id}" class="frame" style="height:${s.h}px">${img}${hots}${btns}</section>`;
+  const vids = (config.videos[s.node] || []).map(v =>
+    `<video class="shot-video" src="media/${v.file}" autoplay muted loop playsinline preload="metadata" style="${box(v)}"></video>`).join('');
+  return `<section id="${s.id}" class="frame" style="height:${s.h}px">${img}${vids}${hots}${btns}</section>`;
 }
 const body = (await Promise.all(sections.map(section))).join('\n');
 
@@ -68,5 +70,6 @@ await fs.copyFile(path.join(ROOT, 'src/styles.css'), path.join(OUT, 'styles.css'
 const avatar = path.join(ROOT, 'src/icons/avatar.png');
 await sharp(avatar).resize(32, 32).png().toFile(path.join(OUT, 'favicon-32.png'));
 await sharp(avatar).resize(180, 180).png().toFile(path.join(OUT, 'apple-touch-icon.png'));
+await fs.cp(path.join(ROOT, 'src/media'), path.join(OUT, 'media'), { recursive: true });
 await fs.writeFile(path.join(OUT, '.nojekyll'), '');
 console.log(`Built ${sections.length} sections`);

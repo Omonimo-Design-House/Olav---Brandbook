@@ -42,6 +42,14 @@ export default {
     '30:867': [{ x: 661, y: 714, w: 268, h: 70, href: PDF, label: 'Descargar en PDF', r: 37 }],
   },
 
+  // Videos laid over a section render (Figma video fills), in Figma px relative to the section. Files in src/media.
+  videos: {
+    '29:789': [
+      { file: 'historias-carrusel.mp4', x: 79, y: 3300, w: 1761, h: 991, r: 24 }, // Historias
+      { file: 'posts-secuencia.mp4', x: 536, y: 4382, w: 315, h: 363 },           // Posts (recuadro)
+    ],
+  },
+
   // Download buttons drawn in HTML over a section render (Figma "Frame 1" glass pills).
   buttons: {
     '2:12': [{ x: 365, y: 1218, w: 268, h: 70, label: 'descargar en PDF', href: PDF }],

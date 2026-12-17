@@ -85,3 +85,9 @@ document.querySelectorAll('.hot[data-target]').forEach(a => a.addEventListener('
   sheet.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', close));
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) close(); });
 }
+
+// Videos over the renders: the still underneath shows until the video is really playing.
+document.querySelectorAll('.shot-video').forEach(v => {
+  v.addEventListener('playing', () => v.classList.add('on'));
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { rootMargin: '200px' }).observe(v);
+});
