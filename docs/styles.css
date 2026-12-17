@@ -101,5 +101,4 @@ body { margin: 0; overflow-x: hidden; }
 }
 .btn:hover { transform: translateY(-2px); }
 /* Looping videos laid over a render; they start when they scroll into view (src/main.js). */
-.shot-video { position: absolute; object-fit: cover; display: block; opacity: 0; transition: opacity .4s; }
-.shot-video.on { opacity: 1; }
+.shot-video { position: absolute; object-fit: cover; display: block; background: transparent; }

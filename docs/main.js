@@ -88,6 +88,6 @@ document.querySelectorAll('.hot[data-target]').forEach(a => a.addEventListener('
 
 // Videos over the renders: the still underneath shows until the video is really playing.
 document.querySelectorAll('.shot-video').forEach(v => {
-  v.addEventListener('playing', () => v.classList.add('on'));
+  v.muted = true;
   new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }, { rootMargin: '200px' }).observe(v);
 });

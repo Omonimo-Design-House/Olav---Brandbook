@@ -46,7 +46,7 @@ export default {
   videos: {
     '29:789': [
       { file: 'historias-carrusel.mp4', x: 79, y: 3300, w: 1761, h: 991, r: 24 }, // Historias
-      { file: 'posts-secuencia.mp4', x: 536, y: 4382, w: 315, h: 363 },           // Posts (recuadro)
+      { file: 'posts-secuencia-1080.mp4', x: 536, y: 4382, w: 315, h: 363 },           // Posts (recuadro)
     ],
   },
 
